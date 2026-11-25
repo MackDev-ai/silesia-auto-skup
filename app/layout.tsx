@@ -7,6 +7,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.siteUrl ? new URL(siteConfig.siteUrl) : undefined,
+  applicationName: siteConfig.name,
   title: `${siteConfig.name} — skup aut i samochodów na Śląsku`,
   description:
     'Skup samochodów osobowych i dostawczych na Śląsku. Indywidualna wycena, możliwość odbioru pojazdu i minimum formalności.',
@@ -43,9 +44,30 @@ export const metadata: Metadata = {
     images: siteConfig.siteUrl ? ['/og.jpg'] : undefined,
   },
   icons: {
-    icon: '/brand/silesia-auto-skup-symbol.svg',
-    apple: '/brand/silesia-auto-skup-symbol.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      {
+        url: '/icon-192x192.png',
+        sizes: '192x192',
+        type: 'image/png',
+      },
+      {
+        url: '/icon-512x512.png',
+        sizes: '512x512',
+        type: 'image/png',
+      },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [
+      {
+        url: '/apple-touch-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
+      },
+    ],
   },
+  manifest: '/manifest.webmanifest',
 };
 
 export default function RootLayout({
