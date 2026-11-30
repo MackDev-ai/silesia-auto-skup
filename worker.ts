@@ -1,5 +1,6 @@
 import nextHandler from 'vinext/server/fetch-handler';
 
+import { canonicalRedirectLocation } from './lib/canonical-redirect';
 import { handleContactFormRequest } from './lib/contact-form-handler';
 import { applicationSecurityHeaders } from './security-headers';
 
@@ -13,6 +14,7 @@ type WorkerEnvironment = Record<string, unknown> & {
   RESEND_API_KEY?: unknown;
   CONTACT_FORM_TO?: unknown;
   CONTACT_FORM_FROM?: unknown;
+  SITE_URL?: unknown;
 };
 
 function withSecurityHeaders(response: Response) {
@@ -29,6 +31,15 @@ function withSecurityHeaders(response: Response) {
 
 const worker = {
   async fetch(request: Request, env: WorkerEnvironment, ctx: WorkerContext) {
+    const redirectLocation = canonicalRedirectLocation(
+      request.url,
+      typeof env.SITE_URL === 'string' ? env.SITE_URL : '',
+      request.headers.get('cf-visitor'),
+    );
+    if (redirectLocation) {
+      return withSecurityHeaders(Response.redirect(redirectLocation, 308));
+    }
+
     const url = new URL(request.url);
     if (url.pathname === '/api/contact') {
       const response = await handleContactFormRequest(request, env);
