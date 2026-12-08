@@ -279,18 +279,29 @@ export default function Home() {
                   </>
                 )}
               </ContactLink>
-              <a
-                href="#jak-dzialamy"
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-bold text-white transition hover:bg-white/10"
-              >
-                Jak wygląda sprzedaż? <ArrowDown className="size-4" />
-              </a>
+              {siteConfig.whatsAppHref ? (
+                <ContactLink
+                  href={siteConfig.whatsAppHref}
+                  kind="whatsapp_click"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-bold text-white transition hover:bg-white/10"
+                >
+                  Wyślij zdjęcia na WhatsApp{' '}
+                  <MessageCircle className="size-4 text-amber-400" />
+                </ContactLink>
+              ) : (
+                <a
+                  href="#jak-dzialamy"
+                  className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-sm font-bold text-white transition hover:bg-white/10"
+                >
+                  Jak wygląda sprzedaż? <ArrowDown className="size-4" />
+                </a>
+              )}
             </div>
             <div className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-white/75">
               {[
-                'Indywidualna wycena',
-                'Możliwość odbioru auta',
-                'Przejrzyste warunki',
+                'Gotówka lub przelew od ręki',
+                'Wycena przez telefon w 15 minut',
+                'Dojeżdżamy na miejsce',
               ].map((item) => (
                 <span key={item} className="flex items-center gap-2">
                   <Check className="size-4 text-amber-400" />
