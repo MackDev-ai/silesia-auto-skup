@@ -45,14 +45,14 @@ const areas = [
 
 const faqs = [
   {
-    question: 'Jakie samochody rozpatrujecie do zakupu?',
+    question: 'Jakie samochody kupujecie?',
     answer:
-      'Indywidualnie wyceniamy samochody osobowe i dostawcze. Podczas rozmowy poznajemy markę, model, rocznik, przebieg, stan i dokumenty pojazdu. Ostateczna decyzja zależy od konkretnego auta.',
+      'Kupujemy sprawne samochody osobowe i dostawcze różnych marek i roczników. Wystarczy, że przez telefon podasz markę, model, rocznik, przebieg i stan auta – wycenę usłyszysz od razu.',
   },
   {
     question: 'Czy dojeżdżacie do klienta?',
     answer:
-      'Zakładamy możliwość oględzin i odbioru auta na terenie Śląska. Termin oraz dojazd do konkretnej miejscowości zawsze potwierdzamy indywidualnie podczas rozmowy.',
+      'Tak. Przyjeżdżamy na oględziny pod wskazany adres na terenie Śląska, w terminie, który Ci pasuje.',
   },
   {
     question: 'Czy muszę przygotować auto do sprzedaży?',
@@ -62,12 +62,12 @@ const faqs = [
   {
     question: 'Jak wygląda rozliczenie i odbiór pojazdu?',
     answer:
-      'Szczegóły rozliczenia, umowy i odbioru ustalamy przed finalizacją. Do transakcji dochodzi dopiero po zaakceptowaniu warunków przez obie strony.',
+      'Płacimy na miejscu, od ręki – gotówką lub przelewem. Umowę spisujemy przy odbiorze auta, więc nie musisz niczego załatwiać sam.',
   },
   {
-    question: 'Czy każde zgłoszone auto zostanie kupione?',
+    question: 'Ile trwa sprzedaż auta?',
     answer:
-      'Nie składamy takiej obietnicy. Każdy pojazd wyceniamy indywidualnie, a decyzja o zakupie zależy między innymi od stanu technicznego, prawnego i kompletności dokumentów.',
+      'Często wystarczy jeden dzień: telefon z wyceną, przyjazd na oględziny i pieniądze od ręki. Zadzwoń, a ustalimy wszystko w kilka minut.',
   },
 ];
 
@@ -133,7 +133,7 @@ export default function Home() {
             Śląsku
           </p>
           <p className="hidden text-white/60 sm:block">
-            Wycena każdego auta jest indywidualna
+            Gotówka od ręki · wycena przez telefon w 15 minut
           </p>
         </div>
       </div>
@@ -259,8 +259,8 @@ export default function Home() {
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-white/65 sm:text-lg">
               Skupujemy samochody osobowe i dostawcze na terenie całego Śląska.
-              Zapewniamy indywidualną wycenę, możliwość odbioru pojazdu i
-              minimum formalności.
+              Wycenę podamy przez telefon, przyjedziemy pod wskazany adres i
+              zapłacimy od ręki.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <ContactLink
@@ -346,8 +346,8 @@ export default function Home() {
               },
               {
                 icon: Truck,
-                title: 'Możliwość odbioru',
-                copy: 'Oględziny oraz dojazd do wskazanej miejscowości potwierdzamy indywidualnie.',
+                title: 'Dojeżdżamy do Ciebie',
+                copy: 'Przyjeżdżamy na oględziny pod wskazany adres na Śląsku i od razu finalizujemy sprzedaż.',
               },
             ].map(({ icon: Icon, title, copy }) => (
               <article
@@ -431,14 +431,14 @@ export default function Home() {
               Kupowane pojazdy
             </p>
             <h2 className="section-title mt-4">
-              Każdy stan
+              Kupimy
               <br />
-              oceniamy osobno.
+              Twoje auto.
             </h2>
             <p className="mt-6 max-w-lg text-base font-medium leading-7 text-black/60">
-              Rozpatrujemy zakup różnych pojazdów, ale nie obiecujemy
-              automatycznego przyjęcia każdego zgłoszenia. Ostateczna wycena
-              zależy od konkretnego auta.
+              Kupujemy sprawne samochody osobowe i dostawcze różnych marek i
+              roczników. Zadzwoń i opisz auto – wycenę podamy przez telefon, a
+              pieniądze dostaniesz od ręki.
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -481,8 +481,7 @@ export default function Home() {
               <p className="mt-6 max-w-lg text-base leading-7 text-[#656a60]">
                 Obsługujemy Katowice, Chorzów, Gliwice, Zabrze, Bytom, Rudę
                 Śląską, Tychy, Sosnowiec oraz wiele innych miast regionu.
-                Możliwość dojazdu do pozostałych miejscowości potwierdzamy
-                indywidualnie.
+                Dojeżdżamy także do pozostałych miejscowości na Śląsku.
               </p>
               <a
                 href="#kontakt"
