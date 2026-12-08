@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   title: `${siteConfig.name} — skup aut i samochodów na Śląsku`,
   description:
-    'Skup samochodów osobowych i dostawczych na Śląsku. Indywidualna wycena, możliwość odbioru pojazdu i minimum formalności.',
+    'Skup samochodów osobowych i dostawczych na Śląsku. Gotówka od ręki, wycena przez telefon w 15 minut i dojazd do klienta.',
   keywords: [
     'skup aut Śląsk',
     'skup samochodów Śląsk',
